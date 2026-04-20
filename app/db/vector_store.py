@@ -12,7 +12,7 @@ def add_job(job_id: str, text: str, embedding: list[float], metadata: dict | Non
         ids=[job_id],
         documents=[text],
         embeddings=[embedding],
-        metadatas=[metadata or {}],
+        metadatas=[{"source": "job", **(metadata or {})}]
     )
 
 

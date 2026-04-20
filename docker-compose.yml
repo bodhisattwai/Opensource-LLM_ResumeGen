@@ -8,7 +8,7 @@ services:
       - "11434:11434"
     volumes:
       - ollama_data:/root/.ollama
-
+    restart: always
   app:
     build: .
     container_name: ai-resume-backend
@@ -22,7 +22,7 @@ services:
       - chroma_data:/app/chroma_db
     depends_on:
       - ollama
-
+    restart: always
 volumes:
   ollama_data:
   chroma_data:

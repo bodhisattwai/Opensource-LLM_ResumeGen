@@ -2,7 +2,7 @@ from functools import lru_cache
 
 from sentence_transformers import SentenceTransformer
 
-MODEL_NAME = "BAAI/bge-m3"
+MODEL_NAME = "BAAI/bge-small-en"
 
 
 @lru_cache(maxsize=1)
@@ -10,12 +10,9 @@ def get_model() -> SentenceTransformer:
     return SentenceTransformer(MODEL_NAME)
 
 
-@lru_cache(maxsize=256)
-def embed(text: str) -> tuple[float, ...]:
-    """Embed text and return as a tuple (hashable, so LRU-cacheable)."""
+def embed(text: str) -> list[float]:
     model = get_model()
-    vec = model.encode(text, normalize_embeddings=True).tolist()
-    return tuple(vec)
+    return model.encode(text, normalize_embeddings=True).tolist()
 
 
 def embed_batch(texts: list[str]) -> list[list[float]]:
